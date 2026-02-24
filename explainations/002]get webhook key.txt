@@ -1,0 +1,13 @@
+step 1: install stripe cli
+already installed
+
+
+Step 2: Start listening for webhook events
+
+Run this command:
+
+stripe listen --forward-to http://localhost:3000/webhook
+
+Replace http://localhost:3000/webhook with your app’s local webhook endpoint.
+
+This tells Stripe to forward any events (like payments) to your local server.

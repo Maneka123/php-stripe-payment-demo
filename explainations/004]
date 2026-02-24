@@ -1,0 +1,15 @@
+email of ngrok:maneka611997@gmail.com
+password of ngrok : famousfive@123
+
+
+
+***Run the following command to add your authtoken to the default ngrok.yml configuration file.
+
+ngrok config add-authtoken 2btWoCDenEZuMJHvjWuN7i2IcDp_7EdtL7XWNw5TYT5sBmekz
+
+
+
+
+***go to root project and type :
+
+ngrok http http://localhost:8000

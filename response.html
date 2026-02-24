@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Response</title>
+</head>
+<body>
+    <div class="alert" id="payment-status"></div>
+
+    <script src="https://js.stripe.com/v3/"></script>
+    <script>
+        const stripe = Stripe("pk_test_51RtP4LLHRd7PgY4J5uzQszfcYh9t8LoEmoOAsKBj5tOv5V8b1Qn1uMMNtuTDUF29ovj2WfvrK86FYydlz6HkFgsl00hcFG7xab");
+
+        async function checkPaymentStatus() {
+            const clientSecret = new URLSearchParams(window.location.search).get("payment_intent_client_secret");
+            const statusDiv = document.getElementById("payment-status");
+
+            if (!clientSecret) {
+                statusDiv.textContent = "No payment information found.";
+                return;
+            }
+
+            const { paymentIntent, error } = await stripe.retrievePaymentIntent(clientSecret);
+
+            if (error) {
+                statusDiv.textContent = "Error fetching payment status: " + error.message;
+                return;
+            }
+
+            switch(paymentIntent.status) {
+                case "succeeded":
+                    statusDiv.textContent = "✅ Payment Succeeded!";
+                    alert("Payment Succeeded!");
+                    console.log("payment succeeded");
+                    break;
+                case "processing":
+                    statusDiv.textContent = "⏳ Payment is processing...";
+                    break;
+                case "requires_payment_method":
+                    statusDiv.textContent = "❌ Payment failed. Please try another method.";
+                    break;
+                default:
+                    statusDiv.textContent = "Payment status: " + paymentIntent.status;
+            }
+        }
+
+        checkPaymentStatus();
+    </script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+001
+
+ php -S localhost:8000
+
+
+002
+
+ngrok config add-authtoken 2btWoCDenEZuMJHvjWuN7i2IcDp_7EdtL7XWNw5TYT5sBmekz
+
+003
+
+ngrok http 8000
+
+005
+
+---get a webhook token from stripe dashboard
+----In the left sidebar, click Developers → Webhooks.
+----Click + Add endpoint.
+
+For URL to send events to, enter your public URL (the one from ngrok) plus your webhook PHP file, e.g.:
+
+https://abcd-1234-5678.ngrok-free.app/webhook.php
+
+Under Events to send, you can select:
+
+payment_intent.succeeded
+
+payment_intent.payment_failed
+
+…or just Select all events for testing.
+
+Click Add endpoint.
+
+----You’ll see a field Signing secret (starts with whsec_…).
+
+Copy this value.
+----paste the wh key where required in the code in webhook.php
+
+---always use this card in the form :4242 4242 4242 4242
+
+
+
+
+--files
+1.payment.html
+2.payment.php
+3.response.html
+4.webhoook.php
+5.check_payment.php
+
+
+
+--all tokens needed:  sk,pk,wh keys
+
+

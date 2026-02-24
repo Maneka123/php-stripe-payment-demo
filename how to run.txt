@@ -1,0 +1,17 @@
+create paymenyt.html
+create payment.php
+
+
+
+in terminal : composer require stripe/stripe-php
+
+to run app: php -S localhost:8000
+
+to get code automatically : type [div.alert and press tab]
+
+
+to get html code : type 1 AND TAB
+
+create webhook.php
+
+get webhook key from stripe

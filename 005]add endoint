@@ -1,0 +1,17 @@
+Option A: Test locally with ngrok (recommended)
+
+Install ngrok
+
+Run your server (e.g., localhost:8000)
+
+Open a tunnel:
+
+ngrok http 8000
+
+You’ll get a URL like https://abcd1234.ngrok.io
+
+In Stripe Dashboard → Developers → Webhooks → Add endpoint:
+
+https://abcd1234.ngrok.io/webhook.php
+
+Trigger a payment → Stripe calls your webhook → data saved in database.
